@@ -12,3 +12,5 @@ Aplicação full stack para classificação de cogumelos simulados com Scikit-Le
 ## Primeira sessão
 
 Abra [MVP4_Aula_01.ipynb](notebooks/MVP4_Aula_01.ipynb) no Google Colab e execute as células em ordem. O notebook baixa a base da UCI e explora o esquema, as classes, as ausências e as duplicatas. O treinamento dos modelos e a integração da aplicação serão implementados nas próximas etapas.
+
+Em seguida, execute a [Aula 02](notebooks/MVP4_Aula_02.ipynb) para deduplicar a base e reservar o teste final.
