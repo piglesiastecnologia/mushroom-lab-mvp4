@@ -1,0 +1,73 @@
+{
+  "model_version": "1.0.0",
+  "artifact": "mushroom_pipeline_v1.joblib",
+  "artifact_sha256": "3084ce385bd963eed1ada0a0af1df4133776a077004781efbf3895c45b8dd590",
+  "artifact_bytes": 1187350,
+  "fit_seconds": 18.809895009999764,
+  "provenance": {
+    "dataset_clean_sha256": "337501e9f78d78d6bd92708d168eee746cc80f7232cfec03cdb9c0eeee6de6af",
+    "development_index_sha256": "57ae95de57ea3c99f8ef3bd91a8e5f0844429c1fe06d3d1203c7e4c30365a1ec",
+    "holdout_index_sha256": "26c70c33beb4ceb4bc0157db9ee2b3c2a058994fc2c19f6d3ec74cd878ec19ec",
+    "n_original": 61069,
+    "n_clean": 60923,
+    "n_dev": 48738,
+    "n_test": 12185,
+    "random_state": 42,
+    "test_size": 0.2,
+    "n_splits": 5,
+    "pandas_version": "2.2.3",
+    "sklearn_version": "1.6.1"
+  },
+  "decision": {
+    "model": "SVC",
+    "version": "1.0.0",
+    "params": {
+      "C": 10.0,
+      "kernel": "rbf",
+      "gamma": "scale",
+      "cache_size": 512,
+      "probability": false,
+      "random_state": 42
+    },
+    "preprocessing": {
+      "scaling": "standard",
+      "dense": true
+    },
+    "acceptance": {
+      "metric": "f1_macro",
+      "minimum": 0.7,
+      "operator": ">="
+    },
+    "provenance": {
+      "dataset_clean_sha256": "337501e9f78d78d6bd92708d168eee746cc80f7232cfec03cdb9c0eeee6de6af",
+      "development_index_sha256": "57ae95de57ea3c99f8ef3bd91a8e5f0844429c1fe06d3d1203c7e4c30365a1ec",
+      "holdout_index_sha256": "26c70c33beb4ceb4bc0157db9ee2b3c2a058994fc2c19f6d3ec74cd878ec19ec",
+      "n_original": 61069,
+      "n_clean": 60923,
+      "n_dev": 48738,
+      "n_test": 12185,
+      "random_state": 42,
+      "test_size": 0.2,
+      "n_splits": 5,
+      "pandas_version": "2.2.3",
+      "sklearn_version": "1.6.1"
+    },
+    "rationale": "CV F1 e recall_p de 1,0; menor latência mediana entre os finalistas elegíveis; artefato menor que KNN."
+  },
+  "holdout_metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "f1_macro": 1.0,
+    "recall_p": 1.0,
+    "recall_e": 1.0,
+    "critical_errors": 0,
+    "n_test": 12185,
+    "critical_error_rate": 0.0,
+    "passes_academic_floor": true
+  },
+  "fixture_f1_macro": 1.0,
+  "fixture_passes_floor": true,
+  "reload_predictions_identical": true,
+  "joblib_version": "1.6.0",
+  "numpy_version": "2.4.6"
+}
