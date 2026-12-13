@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mushroom Lab — classificador experimental</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="academic-banner" role="note">Uso exclusivamente acadêmico; não utilizar para consumo real.</div>
+
+  <header>
+    <h1>Classificador experimental de cogumelos <span aria-hidden="true">🍄</span></h1>
+    <p>Informe as características de um exemplo do dataset simulado Secondary Mushroom (UCI 848). O modelo responde com a classe prevista, sem probabilidade.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate></form>
+
+    <aside>
+      <div class="actions">
+        <p class="progress-text" id="progress-text"></p>
+        <progress id="progress" value="0" max="1" aria-labelledby="progress-text"></progress>
+        <div class="buttons">
+          <button type="submit" form="form" class="primary" id="submit" disabled>Classificar</button>
+          <button type="button" id="fill" disabled>Preencher amostra simulada</button>
+          <button type="button" class="link" id="clear" disabled>Limpar formulário</button>
+        </div>
+      </div>
+
+      <section class="outcome" aria-labelledby="outcome-title">
+        <h2 id="outcome-title">Resultado da classificação</h2>
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    Dados: Wagner, D., Heider, D. &amp; Hattab, G. (2021). Secondary Mushroom, UCI Machine Learning Repository,
+    <a href="https://doi.org/10.24432/C5FP5Q">doi.org/10.24432/C5FP5Q</a>, CC BY 4.0. Rótulos traduzidos para pt-BR.
+  </footer>
+</body>
+</html>
