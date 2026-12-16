@@ -6,7 +6,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import InternalServerError, MethodNotAllowed, NotFound
 
-from api_docs import init_docs
+from api_docs import METHOD_NOT_ALLOWED_ERROR, NOT_FOUND_ERROR, init_docs
 from model_service import get_model_service
 from validation import to_frame, validate_payload
 
@@ -108,13 +108,11 @@ def create_app(model_service=None, frontend_dir=FRONTEND_DIR):
     # Valem para a aplicação inteira, inclusive front, assets e Swagger.
     @app.errorhandler(NotFound)
     def not_found(error):
-        return routing_error_response(error, "not_found", "Recurso não encontrado.")
+        return routing_error_response(error, **NOT_FOUND_ERROR)
 
     @app.errorhandler(MethodNotAllowed)
     def method_not_allowed(error):
-        return routing_error_response(
-            error, "method_not_allowed", "Método não permitido para este recurso."
-        )
+        return routing_error_response(error, **METHOD_NOT_ALLOWED_ERROR)
 
     @app.errorhandler(InternalServerError)
     def internal_error(_error):

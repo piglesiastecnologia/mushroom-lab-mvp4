@@ -12,16 +12,14 @@ from flask_swagger_ui import get_swaggerui_blueprint
 DOCS_URL = "/docs"
 SPEC_URL = "/openapi.json"
 TITLE = "MushroomLab API"
-NOT_FOUND_EXAMPLE = {
-    "error": {"code": "not_found", "message": "Recurso não encontrado.", "fields": []}
+# Fonte única dos textos de 404 e 405: os handlers do app.py e a documentação usam estes.
+NOT_FOUND_ERROR = {"code": "not_found", "message": "Recurso não encontrado."}
+METHOD_NOT_ALLOWED_ERROR = {
+    "code": "method_not_allowed",
+    "message": "Método não permitido para este recurso.",
 }
-METHOD_NOT_ALLOWED_EXAMPLE = {
-    "error": {
-        "code": "method_not_allowed",
-        "message": "Método não permitido para este recurso.",
-        "fields": [],
-    }
-}
+NOT_FOUND_EXAMPLE = {"error": {**NOT_FOUND_ERROR, "fields": []}}
+METHOD_NOT_ALLOWED_EXAMPLE = {"error": {**METHOD_NOT_ALLOWED_ERROR, "fields": []}}
 
 # Os exemplos entram na descrição porque o Swagger UI não exibe respostas sem referência.
 DESCRIPTION = (

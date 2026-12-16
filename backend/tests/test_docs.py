@@ -40,16 +40,19 @@ def test_every_reference_points_to_an_existing_component(client_for):
 
 
 def test_spec_documents_the_routing_errors(client_for):
-    spec = spec_of(client_for())
+    client = client_for()
+    spec = spec_of(client)
     responses = spec["components"]["responses"]
 
     assert "`Allow`" in spec["info"]["description"]
     assert "Allow" in responses["MethodNotAllowed"]["headers"]
-    for name, code in (("NotFound", "not_found"), ("MethodNotAllowed", "method_not_allowed")):
+    # A documentação é comparada com a resposta real, inclusive a message.
+    for name, path in (("NotFound", "/nao-existe"), ("MethodNotAllowed", "/predict")):
         content = responses[name]["content"]["application/json"]
+        body = client.get(path).get_json()
         assert content["schema"] == {"$ref": "#/components/schemas/Error"}
-        assert content["example"]["error"]["code"] == code
-        assert code in spec["info"]["description"]
+        assert content["example"] == body
+        assert json.dumps(body, ensure_ascii=False) in spec["info"]["description"]
 
 
 def test_input_component_follows_the_model_schema(client_for):
