@@ -4,15 +4,35 @@ Os campos de entrada são gerados a partir do input_schema.json, para que a
 documentação não tenha uma segunda lista de categorias.
 """
 
+import json
+
 from flask import jsonify
 from flask_swagger_ui import get_swaggerui_blueprint
 
 DOCS_URL = "/docs"
 SPEC_URL = "/openapi.json"
 TITLE = "MushroomLab API"
+NOT_FOUND_EXAMPLE = {
+    "error": {"code": "not_found", "message": "Recurso não encontrado.", "fields": []}
+}
+METHOD_NOT_ALLOWED_EXAMPLE = {
+    "error": {
+        "code": "method_not_allowed",
+        "message": "Método não permitido para este recurso.",
+        "fields": [],
+    }
+}
+
+# Os exemplos entram na descrição porque o Swagger UI não exibe respostas sem referência.
 DESCRIPTION = (
     "Classificação experimental de cogumelos. Uso exclusivamente acadêmico; "
-    "não utilizar para consumo real. A API não retorna probabilidade."
+    "não utilizar para consumo real. A API não retorna probabilidade.\n\n"
+    "**Erros 404 e 405.** Em toda a aplicação, inclusive páginas e arquivos estáticos, "
+    "respondem em JSON no mesmo envelope dos demais erros, qualquer que seja o `Accept`. "
+    "O 405 traz o cabeçalho `Allow` com os métodos aceitos. `HEAD` não tem corpo, e o "
+    "`OPTIONS` automático e os redirecionamentos não mudam.\n\n"
+    f"404: `{json.dumps(NOT_FOUND_EXAMPLE, ensure_ascii=False)}`\n\n"
+    f"405: `{json.dumps(METHOD_NOT_ALLOWED_EXAMPLE, ensure_ascii=False)}`"
 )
 
 UI_CONFIG = {
@@ -54,7 +74,8 @@ def build_spec(schema):
                 "PredictionInput": _input_component(schema),
                 "Prediction": _prediction_component(),
                 "Error": _error_component(),
-            }
+            },
+            "responses": _routing_error_responses(),
         },
     }
 
@@ -142,6 +163,19 @@ def _error_component():
         fields={"type": "array", "items": field_error},
     )
     return _object(error=error)
+
+
+def _routing_error_responses():
+    not_found = _response("not_found.", "Error")
+    not_found["content"]["application/json"]["example"] = NOT_FOUND_EXAMPLE
+
+    method_not_allowed = _response("method_not_allowed.", "Error")
+    method_not_allowed["content"]["application/json"]["example"] = METHOD_NOT_ALLOWED_EXAMPLE
+    method_not_allowed["headers"] = {
+        "Allow": {"description": "Métodos aceitos pelo recurso.", "schema": {"type": "string"}}
+    }
+
+    return {"NotFound": not_found, "MethodNotAllowed": method_not_allowed}
 
 
 def _object(**properties):

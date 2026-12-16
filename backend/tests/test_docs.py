@@ -39,6 +39,19 @@ def test_every_reference_points_to_an_existing_component(client_for):
     assert set(references) <= set(spec["components"]["schemas"])
 
 
+def test_spec_documents_the_routing_errors(client_for):
+    spec = spec_of(client_for())
+    responses = spec["components"]["responses"]
+
+    assert "`Allow`" in spec["info"]["description"]
+    assert "Allow" in responses["MethodNotAllowed"]["headers"]
+    for name, code in (("NotFound", "not_found"), ("MethodNotAllowed", "method_not_allowed")):
+        content = responses[name]["content"]["application/json"]
+        assert content["schema"] == {"$ref": "#/components/schemas/Error"}
+        assert content["example"]["error"]["code"] == code
+        assert code in spec["info"]["description"]
+
+
 def test_input_component_follows_the_model_schema(client_for):
     client = client_for()
     features = client.get("/schema").get_json()["features"]

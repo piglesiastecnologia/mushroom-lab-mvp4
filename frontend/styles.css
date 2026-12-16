@@ -151,7 +151,7 @@ select, input {
 .card .kicker { margin: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
 .card strong { display: block; font-size: 1.75rem; line-height: 1.2; margin: 6px 0 4px; }
 .card .warning { border-top: 1px solid rgb(255 255 255 / 40%); padding-top: 10px; font-weight: 700; }
-.card.stale { filter: grayscale(1); opacity: .65; }
+.card.stale { filter: grayscale(1); opacity: .75; }
 
 .tag {
   display: inline-block;

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from flask import Flask, jsonify, request
-from werkzeug.exceptions import InternalServerError
+from werkzeug.exceptions import InternalServerError, MethodNotAllowed, NotFound
 
 from api_docs import init_docs
 from model_service import get_model_service
@@ -24,6 +24,15 @@ FIELD_MESSAGES = {
 
 def error_response(status, code, message, fields=()):
     return jsonify({"error": {"code": code, "message": message, "fields": list(fields)}}), status
+
+
+def routing_error_response(error, code, message):
+    # Parte da resposta do Werkzeug para não perder cabeçalhos, como o Allow do 405.
+    body, _status = error_response(error.code, code, message)
+    response = error.get_response()
+    response.set_data(body.get_data())
+    response.content_type = body.content_type
+    return response
 
 
 def reject_constant(value):
@@ -94,6 +103,17 @@ def create_app(model_service=None, frontend_dir=FRONTEND_DIR):
                 "model_version": service.model_version,
                 "warning": service.schema["warning"],
             }
+        )
+
+    # Valem para a aplicação inteira, inclusive front, assets e Swagger.
+    @app.errorhandler(NotFound)
+    def not_found(error):
+        return routing_error_response(error, "not_found", "Recurso não encontrado.")
+
+    @app.errorhandler(MethodNotAllowed)
+    def method_not_allowed(error):
+        return routing_error_response(
+            error, "method_not_allowed", "Método não permitido para este recurso."
         )
 
     @app.errorhandler(InternalServerError)
