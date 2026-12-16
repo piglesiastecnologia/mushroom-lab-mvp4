@@ -1,0 +1,260 @@
+{
+  "model_version": "1.0.0",
+  "features": [
+    {
+      "name": "cap-diameter",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "cap-shape",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "b",
+        "c",
+        "f",
+        "o",
+        "p",
+        "s",
+        "x"
+      ]
+    },
+    {
+      "name": "cap-surface",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "s",
+        "t",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "name": "cap-color",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "b",
+        "e",
+        "g",
+        "k",
+        "l",
+        "n",
+        "o",
+        "p",
+        "r",
+        "u",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "name": "does-bruise-or-bleed",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "gill-attachment",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "a",
+        "d",
+        "e",
+        "f",
+        "p",
+        "s",
+        "x"
+      ]
+    },
+    {
+      "name": "gill-spacing",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "c",
+        "d",
+        "f"
+      ]
+    },
+    {
+      "name": "gill-color",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "b",
+        "e",
+        "f",
+        "g",
+        "k",
+        "n",
+        "o",
+        "p",
+        "r",
+        "u",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "name": "stem-height",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "stem-width",
+      "type": "number",
+      "nullable": false
+    },
+    {
+      "name": "stem-root",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "b",
+        "c",
+        "f",
+        "r",
+        "s"
+      ]
+    },
+    {
+      "name": "stem-surface",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "s",
+        "t",
+        "y"
+      ]
+    },
+    {
+      "name": "stem-color",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "b",
+        "e",
+        "f",
+        "g",
+        "k",
+        "l",
+        "n",
+        "o",
+        "p",
+        "r",
+        "u",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "name": "veil-type",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "u"
+      ]
+    },
+    {
+      "name": "veil-color",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "e",
+        "k",
+        "n",
+        "u",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "name": "has-ring",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "ring-type",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "e",
+        "f",
+        "g",
+        "l",
+        "m",
+        "p",
+        "r",
+        "z"
+      ]
+    },
+    {
+      "name": "spore-print-color",
+      "type": "string",
+      "nullable": true,
+      "observed_categories": [
+        "g",
+        "k",
+        "n",
+        "p",
+        "r",
+        "u",
+        "w"
+      ]
+    },
+    {
+      "name": "habitat",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "d",
+        "g",
+        "h",
+        "l",
+        "m",
+        "p",
+        "u",
+        "w"
+      ]
+    },
+    {
+      "name": "season",
+      "type": "string",
+      "nullable": false,
+      "observed_categories": [
+        "a",
+        "s",
+        "u",
+        "w"
+      ]
+    }
+  ],
+  "labels": {
+    "e": "comestível (classe experimental)",
+    "p": "venenoso (classe experimental)"
+  },
+  "warning": "Uso exclusivamente acadêmico; não utilizar para consumo real."
+}

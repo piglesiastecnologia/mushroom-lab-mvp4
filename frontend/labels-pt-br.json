@@ -1,0 +1,30 @@
+{
+  "source": "UCI 848, MushroomDataset/secondary_data_meta.txt (CC BY 4.0), traduzido para pt-BR",
+  "sets": {
+    "color": {"n": "marrom", "b": "bege", "g": "cinza", "r": "verde", "p": "rosa", "u": "roxo", "e": "vermelho", "w": "branco", "y": "amarelo", "l": "azul", "o": "laranja", "k": "preto", "f": "nenhuma"},
+    "surface": {"i": "fibrosa", "g": "sulcada", "y": "escamosa", "s": "lisa", "h": "brilhante", "l": "coriácea", "k": "sedosa", "t": "viscosa", "w": "enrugada", "e": "carnosa", "f": "nenhuma"},
+    "yes-no": {"t": "sim", "f": "não"}
+  },
+  "fields": {
+    "cap-diameter": {"label": "Diâmetro", "unit": "cm"},
+    "cap-shape": {"label": "Formato", "values": {"b": "sino", "c": "cônico", "x": "convexo", "f": "plano", "s": "afundado", "p": "esférico", "o": "outro"}},
+    "cap-surface": {"label": "Superfície", "set": "surface"},
+    "cap-color": {"label": "Cor", "set": "color"},
+    "does-bruise-or-bleed": {"label": "Mancha ou sangra", "set": "yes-no"},
+    "gill-attachment": {"label": "Inserção", "values": {"a": "adnata", "x": "adnexa", "d": "decorrente", "e": "livre", "s": "sinuada", "p": "poros", "f": "nenhuma"}},
+    "gill-spacing": {"label": "Espaçamento", "values": {"c": "próximas", "d": "distantes", "f": "nenhuma"}},
+    "gill-color": {"label": "Cor", "set": "color"},
+    "stem-height": {"label": "Altura", "unit": "cm"},
+    "stem-width": {"label": "Largura", "unit": "mm"},
+    "stem-root": {"label": "Raiz", "values": {"b": "bulbosa", "s": "inchada", "c": "clavada", "r": "enraizada"}},
+    "stem-surface": {"label": "Superfície", "set": "surface"},
+    "stem-color": {"label": "Cor", "set": "color"},
+    "veil-type": {"label": "Tipo de véu", "values": {"u": "universal"}},
+    "veil-color": {"label": "Cor do véu", "set": "color"},
+    "has-ring": {"label": "Possui anel", "set": "yes-no"},
+    "ring-type": {"label": "Tipo de anel", "values": {"e": "evanescente", "r": "alargado", "g": "canelado", "l": "grande", "p": "pendente", "z": "zonado", "m": "móvel", "f": "nenhum"}},
+    "spore-print-color": {"label": "Cor da impressão de esporos", "set": "color"},
+    "habitat": {"label": "Habitat", "values": {"g": "gramado", "l": "folhas", "m": "prado", "p": "trilha", "h": "charneca", "u": "área urbana", "w": "área de descarte", "d": "bosque"}},
+    "season": {"label": "Estação", "values": {"s": "primavera", "u": "verão", "a": "outono", "w": "inverno"}}
+  }
+}
