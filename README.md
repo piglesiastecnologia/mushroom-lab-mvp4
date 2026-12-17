@@ -1,4 +1,4 @@
-# Mushroom Lab — MVP4 Engenharia de Software, PUC-Rio
+# Mushroom Lab 🍄 — MVP4 Engenharia de Software, PUC-Rio
 
 Autora: Pamela Iglesias · Pós-graduação em Engenharia de Software, PUC-Rio
 
