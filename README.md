@@ -1,5 +1,7 @@
 # Mushroom Lab — MVP4 Engenharia de Software, PUC-Rio
 
+Autora: Pamela Iglesias · Pós-graduação em Engenharia de Software, PUC-Rio
+
 Classificação binária de cogumelos **simulados** com scikit-learn, com uma aplicação full stack que carrega o modelo treinado e exibe a predição. O projeto usa o [Secondary Mushroom Dataset (UCI 848)](https://doi.org/10.24432/C5FP5Q).
 
 > ⚠️ **Uso exclusivamente acadêmico.** As predições descrevem uma base simulada e não servem para decidir o consumo de cogumelos reais. A classe `p` reúne cogumelos venenosos e de comestibilidade desconhecida, então uma predição `e` não significa "seguro".
