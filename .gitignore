@@ -7,3 +7,5 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+# Saída da exportação do notebook quando executado localmente
+artefatos/

@@ -1,4 +1,4 @@
-# Python 3.11+ (validado com 3.11.1).
+# Python 3.11 (validado com 3.11.1).
 # Mesmas versões do treinamento: não altere sem gerar um novo modelo.
 pandas==2.2.3
 scikit-learn==1.6.1
