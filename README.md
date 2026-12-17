@@ -13,7 +13,7 @@ Classificação binária de cogumelos **simulados** com scikit-learn, com uma ap
 | Notebook de machine learning (Colab) | [notebooks/MVP4_Mushroom.ipynb](notebooks/MVP4_Mushroom.ipynb) · [Abrir no Colab](https://colab.research.google.com/github/piglesiastecnologia/mushroom-lab-mvp4/blob/main/notebooks/MVP4_Mushroom.ipynb) |
 | Aplicação full stack | [backend/](backend/) (API Flask) e [frontend/](frontend/) (HTML, CSS e JavaScript) |
 | Teste de desempenho do modelo (PyTest) | [backend/tests/test_model_quality.py](backend/tests/test_model_quality.py) |
-| Vídeo de apresentação (até 3 min) | _link a incluir_ |
+| Vídeo de apresentação (até 3 min) | [YouTube](https://youtu.be/hcGms8AGR3g) |
 
 ## Notebook
 
