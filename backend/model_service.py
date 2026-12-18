@@ -67,7 +67,9 @@ class ModelService:
             "numpy": (metadata["numpy_version"], numpy.__version__),
             "joblib": (metadata["joblib_version"], joblib.__version__),
         }
-        divergent = [name for name, (trained, installed) in expected.items() if trained != installed]
+        divergent = [
+            name for name, (trained, installed) in expected.items() if trained != installed
+        ]
         if divergent:
             raise RuntimeError(f"versões diferentes do treinamento: {', '.join(divergent)}")
 
