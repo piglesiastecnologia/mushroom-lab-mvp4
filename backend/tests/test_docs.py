@@ -24,7 +24,9 @@ def test_spec_matches_the_api_routes(client_for):
         and rule.rule != "/"  # a página não faz parte do contrato da API
         for method in rule.methods - {"HEAD", "OPTIONS"}
     }
-    documented = {(path, method) for path, operations in spec["paths"].items() for method in operations}
+    documented = {
+        (path, method) for path, operations in spec["paths"].items() for method in operations
+    }
 
     assert spec["openapi"] == "3.0.3"
     assert documented == routes

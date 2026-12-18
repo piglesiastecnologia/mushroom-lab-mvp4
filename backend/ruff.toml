@@ -1,0 +1,7 @@
+# Lint opcional: ruff check . (dentro de backend/). O ruff não é dependência da aplicação.
+target-version = "py311"
+line-length = 100
+src = ["."]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
