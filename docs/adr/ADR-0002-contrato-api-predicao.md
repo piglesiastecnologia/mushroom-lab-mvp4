@@ -4,8 +4,6 @@ Data: 13/12/2026
 Aprovado por: Pamela Iglesias, em 13/12/2026  
 Status: aceito e implementado.
 
-> Versão do repositório, revisada em 17/12/2026. Mantém as decisões aceitas em 13/12/2026, sem as referências internas de trabalho, e registra o estado da implementação.
-
 ## Contexto
 
 A aplicação integra um formulário de 20 atributos ao pipeline treinado v1.0.0, sem retreino, persistência ou probabilidade. `backend/` e `frontend/` ficam separados na raiz do repositório. O resultado é acadêmico e não fundamenta decisões de consumo real.
