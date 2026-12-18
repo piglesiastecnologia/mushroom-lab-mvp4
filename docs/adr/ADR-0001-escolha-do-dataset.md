@@ -1,8 +1,8 @@
-# ADR-001 — Escolha do dataset do MVP4
+# ADR-0001 — Escolha do dataset do MVP4
 
 Data: 04/12/2026  
 Autora: Pamela Iglesias  
-Status: escolha adotada no projeto; protocolo experimental proposto para implementação.
+Status: aceito; protocolo implementado, com os ajustes registrados na [atualização de 17/12/2026](#atualização-de-17122026).
 
 ## Decisão
 
@@ -92,3 +92,20 @@ Benefícios: problema claro, reprodução pública, diversidade de transformaç�
 - `MVP4_Aula_01.ipynb`, versão existente de 02/12/2026: seções 3–10 e registro da auditoria.
 - `MVP4_Guia_Aula_01.md`, versão existente de 02/12/2026: auditoria e pendências.
 - Página UCI consultada em 04/12/2026 para origem, licença, semântica e inconsistências de metadados.
+
+## Atualização de 17/12/2026
+
+As seções acima preservam a decisão como foi escrita em 04/12/2026. Esta atualização registra o que foi confirmado e o que mudou na implementação, com base no [notebook final](../../notebooks/MVP4_Mushroom.ipynb) executado no Google Colab. O arquivo também foi renomeado de `ADR-001-Dataset.md` para o padrão de quatro dígitos.
+
+**Números reconferidos.** O SHA-256 do CSV é o mesmo da auditoria de 02/12/2026, e as contagens da tabela se confirmaram: 61.069 observações, 33.888 da classe `p`, 27.181 da classe `e`, 9 colunas com ausências, 146 duplicatas e nenhuma entrada idêntica com rótulos conflitantes. Após a limpeza restaram 60.923 linhas: 48.738 para desenvolvimento e 12.185 para teste.
+
+**O que mudou em relação ao protocolo proposto:**
+
+| Item | Proposta de 04/12 | Implementado |
+|---|---|---|
+| 3. Validação cruzada | 3 folds estratificados | 5 folds estratificados |
+| 9. Seleção do modelo | maior F1 macro médio, com recall de `p` como apoio | F1 macro mínimo de 0,70; depois maior recall de `p`; F1 macro a até 0,0005 do melhor; desempate por latência mediana e tamanho do artefato |
+
+**Resultado.** O modelo escolhido foi o SVC com kernel RBF e C=10. O F1 macro no holdout foi 1,0, valor que descreve esta base simulada e não comprova generalização para espécies novas. O limite de F1 macro ≥ 0,70 foi mantido e é verificado em `backend/tests/test_model_quality.py`.
+
+O contrato da API que usa as 20 entradas está no [ADR-0002](ADR-0002-contrato-api-predicao.md). O notebook da Aula 01, citado nas evidências, foi substituído pelo notebook final e não faz mais parte do repositório.
